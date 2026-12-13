@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#191621">
+<title>听见海的那一刻 · SingularWolf</title>
+<meta name="description" content="一只白狼，一条刚下过雨的街，和一声远处的海鸥。观看二十秒动画短片，或在三维港街中自由取景。">
+<meta property="og:title" content="听见海的那一刻 · SingularWolf"><meta property="og:type" content="website"><meta property="og:image" content="https://singularwolf.github.io/white-wolf-at-dusk/assets/cover.webp">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="home">
+<svg aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.7q0-1.6 1.5-.8l13 7.4q1.1.7 0 1.4l-13 7.4Q6 20.9 6 19.3Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.8"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1q3 4 0 8m3-11q5 7 0 14"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="i-chapters" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/><circle cx="12" cy="12" r="7"/></symbol>
+</defs></svg>
+<main id="screen">
+ <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait.webp"><img id="cover" alt="暖色街灯下，白狼听见海鸥，抬头望向港口。" src="assets/cover.webp" fetchpriority="high"></picture>
+ <video id="film" preload="none" playsinline src="assets/film.mp4" aria-label="听见海的那一刻 · 动画短片"></video>
+ <audio id="ambient" preload="none" src="assets/quay.m4a"></audio>
+ <canvas id="stage" aria-label="互动三维场景，拖动旋转、滚轮缩放"></canvas>
+ <div class="shade"></div>
+ <header class="hud">
+  <button class="brand" id="home" title="回到封面" aria-label="回到封面"><img alt="" src="mark.svg"><span>LUCENT<span class="sep"> </span>WOLF</span></button>
+  <div class="tools">
+   <button id="swap" class="switch"><svg><use href="#i-box"/></svg><span>探索 3D</span></button>
+   <button id="sound" title="声音 (M)" aria-label="声音"><svg><use href="#i-sound"/></svg></button>
+   <button id="fullscreen" title="全屏 (F)" aria-label="全屏"><svg><use href="#i-expand"/></svg></button>
+  </div>
+ </header>
+ <section id="intro">
+  <div class="eyebrow"><span></span> A SHORT FILM &nbsp; / &nbsp; 00:20</div>
+  <h1>听见海的<br><span>那一刻</span></h1>
+  <p lang="en">The Moment I Heard the Sea</p>
+  <nav><button id="watch"><svg><use href="#i-play"/></svg>播放短片</button><button id="explore"><svg><use href="#i-box"/></svg>探索 3D</button></nav>
+ </section>
+ <aside id="director" class="hud" aria-label="镜头模式">
+  <button data-view="auto">自动运镜</button><button data-view="follow">跟拍</button><button data-view="style" title="旋转查看夹克剪裁和背部狼徽">造型</button><button data-view="face">肖像</button><button data-view="bay">港湾</button>
+ </aside>
+ <div id="hint"><svg><use href="#i-orbit"/></svg><span>拖动环绕 · 滚轮或双指缩放</span></div>
+ <footer class="hud">
+  <div id="edition"><svg viewBox="0 0 54 24"><path d="M1 14h52M9 18h34m-28 4h18M16 14a11 11 0 0 1 22 0"/></svg> WHITE WOLF AT DUSK</div>
+  <div id="playback">
+   <button id="play" aria-label="播放或暂停" title="播放 / 暂停 (空格)"><svg><use href="#i-pause"/></svg></button>
+   <time id="time">00:00</time>
+   <div class="track"><div class="base"><div id="elapsed"></div></div><div id="ticks"></div><input type="range" id="seek" step="1" min="0" max="479" value="0" aria-label="播放位置"></div>
+   <time class="duration">00:20</time>
+  </div>
+  <button id="shots" aria-label="打开分镜" aria-expanded="false"><svg><use href="#i-chapters"/></svg><span>六个镜头</span></button>
+ </footer>
+ <section id="tray" aria-hidden="true" inert><div class="trayHead"><span>分镜 &nbsp; / &nbsp; SHOTS</span><button aria-label="关闭分镜" id="close"><svg><use href="#i-close"/></svg></button></div><nav id="list"></nav></section>
+ <div id="loading" role="status"><div class="spin"></div><span>走向港口</span></div><div id="notice" role="alert"></div>
+ <noscript>请启用 JavaScript，或直接打开 assets/film.mp4 观看。</noscript>
+</main>
+<script defer src="studio.js"></script>
+</body></html>
