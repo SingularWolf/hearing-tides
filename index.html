@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#191621">
@@ -25,7 +25,7 @@
  <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait.webp"><img id="cover" alt="暖色街灯下，白狼听见海鸥，抬头望向港口。" src="assets/cover.webp" fetchpriority="high"></picture>
  <video id="film" preload="none" playsinline src="assets/film.mp4" aria-label="听见海的那一刻 · 动画短片"></video>
  <audio id="ambient" preload="none" src="assets/quay.m4a"></audio>
- <canvas id="stage" aria-label="互动三维场景，拖动旋转、滚轮缩放"></canvas>
+ <canvas id="stage" aria-label="互动三维场景，拖动环绕，滚轮缩放，方向键或 WASD 平移，R 回中；双指平移或缩放"></canvas>
  <div class="shade"></div>
  <header class="hud">
   <button class="brand" id="home" title="回到封面" aria-label="回到封面"><img alt="" src="mark.svg"><span>LUCENT<span class="sep"> </span>WOLF</span></button>
@@ -44,7 +44,8 @@
  <aside id="director" class="hud" aria-label="镜头模式">
   <button data-view="auto">自动运镜</button><button data-view="follow">跟拍</button><button data-view="style" title="旋转查看夹克剪裁和背部狼徽">造型</button><button data-view="face">肖像</button><button data-view="bay">港湾</button>
  </aside>
- <div id="hint"><svg><use href="#i-orbit"/></svg><span>拖动环绕 · 滚轮或双指缩放</span></div>
+ <button id="recenter" class="hud" title="平移回中 (R)" aria-label="平移回中，保留角度和缩放" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5m10 5h-5m-5 10v-5M2 12h5"/></svg>回中</button>
+ <div id="hint"><svg><use href="#i-orbit"/></svg><span>单指环绕 · 双指平移或缩放</span></div>
  <footer class="hud">
   <div id="edition"><svg viewBox="0 0 54 24"><path d="M1 14h52M9 18h34m-28 4h18M16 14a11 11 0 0 1 22 0"/></svg> WHITE WOLF AT DUSK</div>
   <div id="playback">

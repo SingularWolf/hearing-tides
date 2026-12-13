@@ -8,3 +8,11 @@
 @media (max-width:670px) and (max-height:510px) and (orientation:landscape){#director{top:auto;bottom:55px}#hint{bottom:34%}}
 @media (max-width:340px){#director button{padding:0 7px;font-size:11px}#intro nav button{font-size:12px;padding:0 14px}}
 @media (max-aspect-ratio:1/1) and (min-aspect-ratio:3/4){#cover{object-position:50% 12%}body[data-mode=home] .shade{background:linear-gradient(180deg,#12132666,transparent 25%,#100f16 67%,#191320)}}
+canvas.slide{cursor:move}
+#recenter[hidden],body:not([data-mode=stage]) #recenter{display:none}
+#recenter{position:absolute;right:var(--pad);bottom:calc(max(4.3vh,env(safe-area-inset-bottom)) + 62px);border:1px solid #ffeac045;padding:0 14px;gap:7px;border-radius:28px;background:#15111a80;backdrop-filter:blur(14px);font-size:13px}
+#recenter svg{width:17px}
+#recenter:hover{background:#312637bd}
+@media(max-aspect-ratio:1/1){#recenter{bottom:calc(max(4.3vh,env(safe-area-inset-bottom)) + 117px)}}
+@media(max-width:670px){#hint{max-width:90%;white-space:normal;text-align:center;width:max-content;font-size:12px;padding:8px 13px}}
+@media(max-width:670px) and (max-height:510px) and (orientation:landscape){#recenter{bottom:106px}}
