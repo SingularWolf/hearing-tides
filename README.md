@@ -1,6 +1,6 @@
-# 听见海的那一刻 · White Wolf at Dusk
+# 听见海的那一刻 · Hearing Tides
 
-[播放短片或探索 3D 港街](https://singularwolf.github.io/white-wolf-at-dusk/)
+[播放短片或探索 3D 港街](https://singularwolf.github.io/hearing-tides/)
 
 ![白狼在晚霞中抬头](assets/cover.webp)
 
